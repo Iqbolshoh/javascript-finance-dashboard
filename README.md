@@ -23,7 +23,7 @@ A modern, easy-to-use web app for tracking your personal finances. Monitor your 
 
 ## 📁 Project Structure
 
-personal-finance-dashboard/
+javascript-finance-dashboard/
 
 ├── index.html      # Main HTML page
 
