@@ -9,7 +9,7 @@ const expenseEl = document.getElementById('expense');
 let chart;
 
 function formatMoney(num) {
-  return num.toLocaleString('uz-UZ') + " so'm";
+  return num.toLocaleString('uz-UZ') + " söm";
 }
 
 function save() {
@@ -25,7 +25,7 @@ function render() {
   expenseEl.textContent = formatMoney(expense);
 
   if (transactions.length === 0) {
-    txList.innerHTML = '<div class="empty">Hozircha tranzaksiya yo\'q</div>';
+    txList.innerHTML = '<div class="empty">Hozirça tranzaksiya yöq</div>';
   } else {
     txList.innerHTML = transactions.slice().reverse().map(t => `
       <div class="tx-item">
