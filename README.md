@@ -1,6 +1,6 @@
 # 💰 FinTrack — JavaScript Finance Dashboard
 
-A clean, dark personal finance dashboard for the browser. 📊 Add your income and expenses in **so'm (UZS)**, watch the balance update instantly and see where the money goes in a category doughnut chart. Everything is stored in your browser, so there is no account and no server.
+A clean, dark personal finance dashboard for the browser. 📊 Add your income and expenses in **söm (UZS)**, watch the balance update instantly and see where the money goes in a category doughnut chart. Everything is stored in your browser, so there is no account and no server.
 
 Plain **HTML, CSS and JavaScript** plus **Chart.js**. No build step, no install. ⚡
 
@@ -34,7 +34,7 @@ Plain **HTML, CSS and JavaScript** plus **Chart.js**. No build step, no install.
 - 🍩 **Expenses by category** as a Chart.js doughnut, with an empty state until the first expense.
 - 💾 **Saved in `localStorage`:** your data survives a reload, and a damaged entry never breaks the page.
 - 🔒 **Safe rendering:** descriptions are escaped, so typed HTML is shown as text.
-- 💵 **Amounts in so'm**, formatted with thousands separators.
+- 💵 **Amounts in söm**, formatted with thousands separators.
 - 📱 **Responsive** from 390 px phones to wide desktops, in a modern dark theme with SVG icons.
 - 🇺🇿 **Uzbek interface** in the new Latin alphabet.
 
@@ -78,7 +78,7 @@ Plain **HTML, CSS and JavaScript** plus **Chart.js**. No build step, no install.
 
 ## 🧭 How to Use
 
-1. ✍️ Type a description (for example *Bozorlik*) and an amount in so'm.
+1. ✍️ Type a description (for example *Bozorlik*) and an amount in söm.
 2. 🔀 Choose **Daromad** (income) or **Xarajat** (expense) and a category.
 3. ➕ Press **Qöşiş**. The cards, the history and the chart update at once.
 4. ❌ Press the cross next to a transaction to delete it.
