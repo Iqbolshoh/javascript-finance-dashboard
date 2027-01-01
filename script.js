@@ -1,4 +1,13 @@
-let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('transactions'));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+let transactions = load();
 
 const form = document.getElementById('tx-form');
 const txList = document.getElementById('tx-list');
@@ -6,7 +15,15 @@ const balanceEl = document.getElementById('balance');
 const incomeEl = document.getElementById('income');
 const expenseEl = document.getElementById('expense');
 
+const chartEmpty = document.getElementById('chart-empty');
+
 let chart;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
 
 function formatMoney(num) {
   return num.toLocaleString('uz-UZ') + " söm";
@@ -30,12 +47,12 @@ function render() {
     txList.innerHTML = transactions.slice().reverse().map(t => `
       <div class="tx-item">
         <div class="left">
-          <strong>${t.desc}</strong>
-          <span>${t.category} • ${t.date}</span>
+          <strong>${escapeHtml(t.desc)}</strong>
+          <span>${escapeHtml(t.category)} • ${escapeHtml(t.date)}</span>
         </div>
-        <div style="display:flex;align-items:center;">
+        <div class="right">
           <span class="tx-amount ${t.type}">${t.type === 'income' ? '+' : '-'}${formatMoney(t.amount)}</span>
-          <button class="del-btn" onclick="deleteTx(${t.id})">
+          <button class="del-btn" data-id="${Number(t.id)}" title="Öçiriş" aria-label="Öçiriş">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -56,8 +73,12 @@ function drawChart() {
   const labels = Object.keys(categories);
   const data = Object.values(categories);
 
-  if (chart) chart.destroy();
+  if (chart) {
+    chart.destroy();
+    chart = null;
+  }
 
+  chartEmpty.hidden = labels.length > 0;
   if (labels.length === 0) return;
 
   chart = new Chart(ctx, {
@@ -99,6 +120,11 @@ form.addEventListener('submit', e => {
   render();
   form.reset();
   document.getElementById('desc').focus();
+});
+
+txList.addEventListener('click', e => {
+  const btn = e.target.closest('.del-btn');
+  if (btn) deleteTx(Number(btn.dataset.id));
 });
 
 function deleteTx(id) {
